@@ -8,7 +8,9 @@
 </head>
 <body>
 
-    <h1>Workout Tracker</h1>
+    <header class="banner">
+        <h1>Workout Tracker</h1>
+    </header>
 
     <!-- SCREEN 1: list of your programs -->
     <section id="home-screen" class="card">
@@ -46,6 +48,9 @@
         <div id="rest-box" class="hidden">
             <p>Rest</p>
             <p id="timer" class="timer">0:00</p>
+            <div class="bar">
+                <div id="bar-fill" class="bar-fill"></div>
+            </div>
             <div class="button-row">
                 <button id="add-time-button">+15 sec</button>
                 <button id="skip-button">Skip Rest</button>

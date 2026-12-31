@@ -20,6 +20,7 @@ let setNumber = 1;
 // Timer
 let timerId = null;
 let restEndTime = 0;
+let restTotal = 0;   // full length of the rest, for the bar
 
 function loadPrograms() {
     try {
@@ -122,14 +123,21 @@ function addExerciseBox(exercise) {
         <input class="sets-input" type="number" min="1">
         <label>Reps</label>
         <input class="reps-input" type="number" min="1">
-        <label>Rest (seconds)</label>
-        <input class="rest-input" type="number" min="0">
+        <label>Rest time</label>
+        <div class="rest-row">
+            <input class="min-input" type="number" min="0">
+            <span>min</span>
+            <input class="sec-input" type="number" min="0">
+            <span>sec</span>
+        </div>
     `;
 
     box.querySelector(".name-input").value = exercise.name;
     box.querySelector(".sets-input").value = exercise.sets;
     box.querySelector(".reps-input").value = exercise.reps;
-    box.querySelector(".rest-input").value = exercise.rest;
+    // Rest is saved in seconds, so split it into minutes and seconds
+    box.querySelector(".min-input").value = Math.floor(exercise.rest / 60);
+    box.querySelector(".sec-input").value = exercise.rest % 60;
 
     box.appendChild(makeButton("Remove", "delete-button", function () {
         box.remove();
@@ -147,11 +155,15 @@ function saveProgram() {
         if (exerciseName === "") {
             return;   // skip empty exercises
         }
+        const minutes = parseInt(box.querySelector(".min-input").value) || 0;
+        const seconds = parseInt(box.querySelector(".sec-input").value) || 0;
+        const rest = minutes * 60 + seconds;
+
         exercises.push({
             name: exerciseName,
             sets: Math.max(1, parseInt(box.querySelector(".sets-input").value) || 1),
             reps: Math.max(1, parseInt(box.querySelector(".reps-input").value) || 1),
-            rest: Math.max(0, parseInt(box.querySelector(".rest-input").value) || 0)
+            rest: Math.max(0, rest)
         });
     });
 
@@ -203,8 +215,8 @@ function doneSet() {
         exerciseNumber++;
         setNumber = 1;
     } else {
-        alert("Workout complete! Good job!");
         showHome();
+        celebrate();
         return;
     }
 
@@ -220,6 +232,7 @@ function startRest(seconds) {
     }
     // Using the clock keeps the timer correct even if you switch tabs
     restEndTime = Date.now() + seconds * 1000;
+    restTotal = seconds;
     get("rest-box").classList.remove("hidden");
     get("done-set-button").classList.add("hidden");
     updateTimer();
@@ -238,6 +251,9 @@ function updateTimer() {
     const minutes = Math.floor(secondsLeft / 60);
     const seconds = String(secondsLeft % 60).padStart(2, "0");
     get("timer").textContent = minutes + ":" + seconds;
+
+    const percentLeft = (restEndTime - Date.now()) / (restTotal * 1000) * 100;
+    get("bar-fill").style.width = percentLeft + "%";
 }
 
 function stopRest() {
@@ -260,6 +276,28 @@ function beep() {
     sound.stop(audio.currentTime + 0.5);   // 0.5 seconds long
 }
 
+// ===== CONFETTI =====
+
+function celebrate() {
+    const colors = ["#a47148", "#c8a27a", "#6f4e37", "#d9d0c3", "#5c5c5c"];
+
+    const message = document.createElement("div");
+    message.className = "message";
+    message.textContent = "WORKOUT COMPLETE";
+    document.body.appendChild(message);
+    setTimeout(function () { message.remove(); }, 3000);
+
+    for (let i = 0; i < 80; i++) {   // 80 = how many pieces
+        const piece = document.createElement("div");
+        piece.className = "confetti";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDelay = Math.random() + "s";
+        document.body.appendChild(piece);
+        setTimeout(function () { piece.remove(); }, 4000);
+    }
+}
+
 // ===== BUTTONS =====
 
 get("new-program-button").onclick = function () { openEditor(null); };
@@ -279,6 +317,7 @@ get("done-set-button").onclick = function () {
 get("skip-button").onclick = stopRest;
 get("add-time-button").onclick = function () {
     restEndTime += 15000;
+    restTotal += 15;
     updateTimer();
 };
 get("quit-button").onclick = function () {

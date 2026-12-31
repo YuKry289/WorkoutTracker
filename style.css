@@ -1,55 +1,117 @@
+/* ===== PICTURES =====
+   Put these files in the same folder as this file:
+   background.jpg  = behind the whole page
+   banner.jpg      = behind the title
+   rest.jpg        = behind the rest timer
+   If a picture is missing, you just see the plain color.
+*/
+
 /* ===== PAGE ===== */
+html {
+    background-color: #121110;   /* matte black */
+}
+
 body {
-    background-color: #0d1117;   /* page color */
-    color: #ffffff;              /* text color */
-    font-family: Arial, sans-serif;
+    /* The rgba part darkens the picture so text is readable.
+       Last number: 0 = no darkening, 1 = picture fully hidden */
+    background-image: linear-gradient(rgba(18, 17, 16, 0.82), rgba(18, 17, 16, 0.82)), url("background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    box-sizing: border-box;
+    color: #e8e0d5;              /* off-white text */
+    font-family: "Trebuchet MS", Arial, sans-serif;
     max-width: 500px;            /* how wide the website is */
-    margin: 0 auto;              /* centers it */
+    margin: 0 auto;
     padding: 16px;
     text-align: center;
 }
 
+.banner {
+    background-color: #2b211a;   /* dark brown */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("banner.jpg");
+    background-size: cover;
+    background-position: center;
+    border-bottom: 4px solid #a47148;
+    padding: 28px 8px;
+    margin-bottom: 16px;
+}
+
 h1 {
-    color: #3fb950;              /* title color */
+    margin: 0;
+    font-family: Impact, "Arial Black", sans-serif;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+h2 {
+    color: #c8a27a;              /* tan */
+    text-transform: uppercase;
+    letter-spacing: 2px;
 }
 
 /* ===== BOXES ===== */
 .card {
-    background-color: #161b22;
-    border: 1px solid #30363d;
-    border-radius: 12px;         /* roundness of corners */
+    background-color: #1c1a18;
+    border: 1px solid #3a322c;
+    border-radius: 4px;
     padding: 20px;
+    animation: slide-up 0.4s ease;
 }
 
 .item {
-    border: 1px solid #30363d;
-    border-radius: 8px;
+    background-color: #25211e;
+    border-left: 5px solid #a47148;
     padding: 12px;
     margin-bottom: 12px;
+    animation: slide-up 0.4s ease;
 }
 
 /* ===== BUTTONS ===== */
 button {
-    background-color: #30363d;
-    color: #ffffff;
+    background-color: #3a342f;
+    color: #e8e0d5;
     border: none;
-    border-radius: 8px;
-    padding: 10px 16px;
+    border-radius: 3px;          /* bigger number = rounder */
+    padding: 10px 18px;
     margin: 4px;
-    font-size: 16px;
+    font-size: 15px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
     cursor: pointer;
+    transition: transform 0.1s, filter 0.1s;
 }
 
 button:hover {
-    opacity: 0.8;                /* fades a bit when mouse is over it */
+    filter: brightness(1.2);
+}
+
+button:active {
+    transform: scale(0.96);
 }
 
 .main-button {
-    background-color: #238636;   /* green */
+    background-color: #8b5e3c;   /* brown */
 }
 
 .delete-button {
-    background-color: #b62324;   /* red */
+    background-color: #5e2b25;   /* dark red-brown */
+}
+
+#done-set-button {
+    display: block;
+    width: 100%;
+    font-size: 24px;
+    padding: 18px;
+    margin: 16px 0;
+}
+
+/* the line above would override .hidden, so hide it again here */
+#done-set-button.hidden {
+    display: none;
 }
 
 .button-row {
@@ -58,7 +120,7 @@ button:hover {
 
 /* ===== TYPING BOXES ===== */
 label {
-    display: block;              /* puts each label on its own line */
+    display: block;
     margin-top: 8px;
     margin-bottom: 4px;
     text-align: left;
@@ -66,26 +128,104 @@ label {
 
 input {
     width: 100%;
-    box-sizing: border-box;      /* stops the box from overflowing */
-    background-color: #0d1117;
-    color: #ffffff;
-    border: 1px solid #30363d;
-    border-radius: 8px;
+    box-sizing: border-box;
+    background-color: #121110;
+    color: #e8e0d5;
+    border: 1px solid #4a4038;
+    border-radius: 3px;
     padding: 10px;
     margin-bottom: 8px;
     font-size: 16px;
 }
 
+input:focus {
+    border-color: #c8a27a;       /* color of the box you're typing in */
+    outline: none;
+}
+
+.rest-row {
+    display: flex;               /* minutes and seconds side by side */
+    align-items: baseline;
+    gap: 8px;
+}
+
 /* ===== WORKOUT SCREEN ===== */
+#exercise-name {
+    font-family: Impact, "Arial Black", sans-serif;
+    font-weight: normal;
+    font-size: 36px;
+    text-transform: uppercase;
+}
+
 .big-text {
-    font-size: 28px;
+    font-size: 26px;
+}
+
+#rest-box {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url("rest.jpg");
+    background-size: cover;
+    background-position: center;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+/* the line above has an id, so make sure hidden still works */
+#rest-box.hidden {
+    display: none;
 }
 
 .timer {
-    font-size: 72px;             /* size of the countdown */
-    font-weight: bold;
-    color: #58a6ff;              /* countdown color */
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: 88px;
+    color: #c8a27a;              /* countdown color */
     margin: 8px;
+}
+
+.bar {
+    height: 10px;
+    background-color: #3a342f;
+}
+
+.bar-fill {
+    height: 100%;
+    width: 100%;
+    background-color: #a47148;
+    transition: width 0.25s linear;
+}
+
+/* ===== FINISH CELEBRATION ===== */
+.message {
+    position: fixed;
+    top: 40%;
+    left: 5%;
+    right: 5%;
+    background-color: #2b211a;
+    border: 3px solid #a47148;
+    padding: 28px;
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: 30px;
+    letter-spacing: 2px;
+    z-index: 10;
+    animation: slide-up 0.4s ease;
+}
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    width: 10px;
+    height: 16px;
+    pointer-events: none;        /* lets you click through it */
+    animation: fall 2.5s linear forwards;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes slide-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(720deg); }
 }
 
 /* ===== HIDE THINGS (do not remove) ===== */

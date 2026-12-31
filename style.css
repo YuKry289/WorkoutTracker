@@ -1,0 +1,94 @@
+/* ===== PAGE ===== */
+body {
+    background-color: #0d1117;   /* page color */
+    color: #ffffff;              /* text color */
+    font-family: Arial, sans-serif;
+    max-width: 500px;            /* how wide the website is */
+    margin: 0 auto;              /* centers it */
+    padding: 16px;
+    text-align: center;
+}
+
+h1 {
+    color: #3fb950;              /* title color */
+}
+
+/* ===== BOXES ===== */
+.card {
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 12px;         /* roundness of corners */
+    padding: 20px;
+}
+
+.item {
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+/* ===== BUTTONS ===== */
+button {
+    background-color: #30363d;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    margin: 4px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.8;                /* fades a bit when mouse is over it */
+}
+
+.main-button {
+    background-color: #238636;   /* green */
+}
+
+.delete-button {
+    background-color: #b62324;   /* red */
+}
+
+.button-row {
+    margin-top: 12px;
+}
+
+/* ===== TYPING BOXES ===== */
+label {
+    display: block;              /* puts each label on its own line */
+    margin-top: 8px;
+    margin-bottom: 4px;
+    text-align: left;
+}
+
+input {
+    width: 100%;
+    box-sizing: border-box;      /* stops the box from overflowing */
+    background-color: #0d1117;
+    color: #ffffff;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+/* ===== WORKOUT SCREEN ===== */
+.big-text {
+    font-size: 28px;
+}
+
+.timer {
+    font-size: 72px;             /* size of the countdown */
+    font-weight: bold;
+    color: #58a6ff;              /* countdown color */
+    margin: 8px;
+}
+
+/* ===== HIDE THINGS (do not remove) ===== */
+.hidden {
+    display: none;
+}

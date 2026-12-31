@@ -12,12 +12,49 @@
         <h1>Workout Tracker</h1>
     </header>
 
-    <!-- SCREEN 1: list of your programs -->
-    <section id="home-screen" class="card">
-        <h2>My Programs</h2>
-        <div id="program-list"></div>
-        <button id="new-program-button" class="main-button">+ New Program</button>
-    </section>
+    <!-- SCREEN 1: home, arranged as a grid of boxes -->
+    <div id="home-screen" class="dashboard">
+
+        <!-- Top left: calendar -->
+        <section class="card calendar-card">
+            <div class="month-row">
+                <button onclick="changeMonth(-1)">&lt;</button>
+                <h2 id="month-title"></h2>
+                <button onclick="changeMonth(1)">&gt;</button>
+            </div>
+            <div id="calendar"></div>
+            <div class="legend">
+                <span><i class="box green"></i> Worked out</span>
+                <span><i class="box yellow"></i> Rest day</span>
+                <span><i class="box empty"></i> No workout</span>
+            </div>
+            <p id="day-info"></p>
+            <label for="day-select">Change only this date</label>
+            <select id="day-select"></select>
+        </section>
+
+        <!-- Top right: today -->
+        <section class="card today-card">
+            <h2>Today</h2>
+            <p>Streak</p>
+            <p id="streak-number" class="streak">0</p>
+            <p id="today-text" class="big-text"></p>
+            <button id="today-button" class="main-button">Start Today's Workout</button>
+        </section>
+
+        <!-- Bottom left: programs -->
+        <section class="card">
+            <h2>My Programs</h2>
+            <div id="program-list"></div>
+            <button id="new-program-button" class="main-button">+ New Program</button>
+        </section>
+
+        <!-- Bottom right: weekly plan -->
+        <section class="card">
+            <h2>Weekly Plan</h2>
+            <div id="week-plan"></div>
+        </section>
+    </div>
 
     <!-- SCREEN 2: create or edit a program -->
     <section id="editor-screen" class="card hidden">
@@ -61,6 +98,7 @@
         <button id="quit-button" class="delete-button">Quit Workout</button>
     </section>
 
+    <script src="calendar.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

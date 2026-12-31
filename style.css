@@ -22,7 +22,7 @@ body {
     box-sizing: border-box;
     color: #e8e0d5;              /* off-white text */
     font-family: "Trebuchet MS", Arial, sans-serif;
-    max-width: 500px;            /* how wide the website is */
+    max-width: 960px;            /* how wide the website is */
     margin: 0 auto;
     padding: 16px;
     text-align: center;
@@ -216,6 +216,141 @@ input:focus {
     height: 16px;
     pointer-events: none;        /* lets you click through it */
     animation: fall 2.5s linear forwards;
+}
+
+/* ===== PLAN AND CALENDAR ===== */
+.streak {
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: 40px;
+    color: #c8a27a;
+}
+
+.plan-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+select {
+    background-color: #121110;
+    color: #e8e0d5;
+    border: 1px solid #4a4038;
+    border-radius: 3px;
+    padding: 8px;
+    width: 65%;
+}
+
+#calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);   /* 7 days per row */
+    gap: 4px;
+    font-size: 13px;
+}
+
+.day {
+    background-color: #25211e;   /* no color = no workout */
+    border: 2px solid transparent;
+    margin: 0;
+    padding: 0;
+    height: 52px;                /* bigger number = taller days */
+    font-size: 18px;
+    letter-spacing: 0;
+}
+
+.day.done {
+    background-color: #3f7d3a;   /* green = worked out */
+}
+
+.day.rest {
+    background-color: #c9a227;   /* yellow = rest day */
+    color: #121110;
+}
+
+.day.today {
+    border-color: #e8e0d5;
+}
+
+.day.selected {
+    border-color: #a47148;
+}
+
+.month-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+#day-select {
+    width: 100%;
+}
+
+/* the Today button can be hidden */
+#today-button.hidden {
+    display: none;
+}
+
+/* ===== LAYOUT GRID ===== */
+.dashboard {
+    display: grid;
+    grid-template-columns: 3fr 2fr;   /* left column is wider */
+    gap: 16px;                        /* space between boxes */
+    align-items: stretch;
+}
+
+/* the editor and workout screens stay narrow and centered */
+#editor-screen, #workout-screen {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.card h2 {
+    margin-top: 0;
+}
+
+.month-row h2 {
+    margin: 0;
+}
+
+.today-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.today-card p {
+    margin: 4px;
+}
+
+.today-card .streak {
+    font-size: 96px;
+}
+
+.legend {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.box {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+}
+
+.green  { background-color: #3f7d3a; }
+.yellow { background-color: #c9a227; }
+.empty  { background-color: #25211e; border: 1px solid #6a5f55; }
+
+/* phones and small windows: one column */
+@media (max-width: 700px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* ===== ANIMATIONS ===== */

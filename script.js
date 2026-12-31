@@ -85,6 +85,7 @@ function showHome() {
         box.appendChild(makeButton("Delete", "delete-button", function () {
             if (confirm("Delete " + program.name + "?")) {
                 programs.splice(index, 1);
+                renameInPlan(program.name, "");
                 savePrograms();
                 showHome();
             }
@@ -93,6 +94,9 @@ function showHome() {
         list.appendChild(box);
     });
 
+    showToday();
+    showWeekPlan();
+    showCalendar();
     showScreen("home-screen");
 }
 
@@ -172,11 +176,20 @@ function saveProgram() {
         return;
     }
 
+    const sameName = programs.some(function (other, i) {
+        return other.name === name && i !== editingIndex;
+    });
+    if (sameName) {
+        alert("You already have a program with that name.");
+        return;
+    }
+
     const program = { name: name, exercises: exercises };
 
     if (editingIndex === null) {
         programs.push(program);
     } else {
+        renameInPlan(programs[editingIndex].name, name);
         programs[editingIndex] = program;
     }
 
@@ -215,6 +228,7 @@ function doneSet() {
         exerciseNumber++;
         setNumber = 1;
     } else {
+        recordWorkout(currentProgram.name);
         showHome();
         celebrate();
         return;

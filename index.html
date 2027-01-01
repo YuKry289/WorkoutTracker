@@ -4,101 +4,298 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Workout Tracker</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/storage.js"></script>
+    <script src="js/settings.js"></script>
 </head>
 <body>
 
-    <header class="banner">
-        <h1>Workout Tracker</h1>
+    <header>
+        <h1>
+            <svg class="barbell" viewBox="0 0 32 16" aria-hidden="true">
+                <rect x="0" y="5" width="3" height="6" rx="1"/>
+                <rect x="4" y="1" width="5" height="14" rx="1.5"/>
+                <rect x="9" y="7" width="14" height="2"/>
+                <rect x="23" y="1" width="5" height="14" rx="1.5"/>
+                <rect x="29" y="5" width="3" height="6" rx="1"/>
+            </svg>
+            Workout Tracker
+            <svg class="barbell" viewBox="0 0 32 16" aria-hidden="true">
+                <rect x="0" y="5" width="3" height="6" rx="1"/>
+                <rect x="4" y="1" width="5" height="14" rx="1.5"/>
+                <rect x="9" y="7" width="14" height="2"/>
+                <rect x="23" y="1" width="5" height="14" rx="1.5"/>
+                <rect x="29" y="5" width="3" height="6" rx="1"/>
+            </svg>
+        </h1>
+        <p class="subtitle">Train consistently &bull; Track progress</p>
+        <button id="settings-button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>
+            Settings
+        </button>
     </header>
 
-    <!-- SCREEN 1: home, arranged as a grid of boxes -->
-    <div id="home-screen" class="dashboard">
+    <!-- SCREEN 1: home -->
+    <div id="home-screen">
 
-        <!-- Top left: calendar -->
-        <section class="card calendar-card">
-            <div class="month-row">
-                <button onclick="changeMonth(-1)">&lt;</button>
-                <h2 id="month-title"></h2>
-                <button onclick="changeMonth(1)">&gt;</button>
-            </div>
-            <div id="calendar"></div>
-            <div class="legend">
-                <span><i class="box green"></i> Worked out</span>
-                <span><i class="box yellow"></i> Rest day</span>
-                <span><i class="box empty"></i> No workout</span>
-            </div>
-            <p id="day-info"></p>
-            <label for="day-select">Change only this date</label>
-            <select id="day-select"></select>
-        </section>
+        <!-- Numbers for this month -->
+        <div id="stats-bar"></div>
 
-        <!-- Top right: today -->
-        <section class="card today-card">
-            <h2>Today</h2>
-            <p>Streak</p>
-            <p id="streak-number" class="streak">0</p>
-            <p id="today-text" class="big-text"></p>
-            <button id="today-button" class="main-button">Start Today's Workout</button>
-        </section>
+        <section id="resume-box" class="card hidden"></section>
 
-        <!-- Bottom left: programs -->
-        <section class="card">
-            <h2>My Programs</h2>
-            <div id="program-list"></div>
-            <button id="new-program-button" class="main-button">+ New Program</button>
-        </section>
+        <div class="dashboard">
 
-        <!-- Bottom right: weekly plan -->
-        <section class="card">
-            <h2>Weekly Plan</h2>
-            <div id="week-plan"></div>
-        </section>
+            <!-- Top left: calendar -->
+            <section class="card">
+                <div class="card-top">
+                    <h2>Calendar</h2>
+                    <div class="month-row">
+                        <span id="month-title"></span>
+                        <button onclick="changeMonth(-1)">&lt;</button>
+                        <button onclick="changeMonth(1)">&gt;</button>
+                    </div>
+                </div>
+                <div id="calendar"></div>
+                <div class="legend">
+                    <span><i class="box green"></i> Worked out</span>
+                    <span><i class="box yellow"></i> Rest day</span>
+                    <span><i class="box empty"></i> No workout</span>
+                </div>
+                <label id="day-label" for="day-select"></label>
+                <select id="day-select"></select>
+            </section>
+
+            <!-- Top right: today and streak -->
+            <section class="card">
+                <h2>Today's Summary &amp; Streak</h2>
+                <p id="today-date" class="small"></p>
+
+                <div class="summary">
+                    <div>
+                        <p class="small">STREAK:</p>
+                        <p class="streak">
+                            <svg class="flame" viewBox="0 0 24 24"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-7 1 1 2 2 2 4 2-2 2-5 1-8z"/></svg>
+                            <span id="streak-number">0</span>
+                        </p>
+                        <p id="today-text"></p>
+                    </div>
+                    <figure id="today-figure">
+                        <div class="photo">
+                            <img id="today-photo" alt="">
+                        </div>
+                        <figcaption id="today-caption"></figcaption>
+                    </figure>
+                </div>
+
+                <p id="today-message" class="info"></p>
+                <button id="today-button" class="main-button">Start Today's Workout</button>
+            </section>
+
+            <!-- Bottom left: programs -->
+            <section class="card">
+                <div class="card-top">
+                    <h2>My Programs</h2>
+                    <button id="new-program-button" class="main-button">+ New Program</button>
+                </div>
+                <div id="program-list"></div>
+            </section>
+
+            <!-- Bottom right: weekly plan -->
+            <section class="card">
+                <h2>Weekly Plan</h2>
+                <div id="week-plan"></div>
+                <p id="week-summary" class="small"></p>
+            </section>
+        </div>
     </div>
 
-    <!-- SCREEN 2: create or edit a program -->
-    <section id="editor-screen" class="card hidden">
-        <h2>Edit Program</h2>
-
-        <label for="program-name">Program name</label>
-        <input id="program-name" type="text" placeholder="Example: Push Day">
-
-        <div id="exercise-list"></div>
-
-        <button id="add-exercise-button">+ Add Exercise</button>
-
-        <div class="button-row">
-            <button id="save-button" class="main-button">Save</button>
-            <button id="cancel-button">Cancel</button>
-        </div>
-    </section>
-
-    <!-- SCREEN 3: doing the workout -->
+    <!-- SCREEN 2: doing the workout -->
     <section id="workout-screen" class="card hidden">
-        <h2 id="workout-title"></h2>
-        <p id="exercise-count"></p>
-
-        <h3 id="exercise-name"></h3>
-        <p id="set-info" class="big-text"></p>
-
-        <!-- Shows only while you are resting -->
-        <div id="rest-box" class="hidden">
-            <p>Rest</p>
-            <p id="timer" class="timer">0:00</p>
-            <div class="bar">
-                <div id="bar-fill" class="bar-fill"></div>
+        <div class="workout-top">
+            <div>
+                <h2 id="workout-title"></h2>
+                <p id="exercise-count" class="small"></p>
             </div>
-            <div class="button-row">
-                <button id="add-time-button">+15 sec</button>
-                <button id="skip-button">Skip Rest</button>
+            <div class="photo workout-thumb"><img id="workout-photo" alt=""></div>
+        </div>
+
+        <div class="overall"><div id="overall-fill"></div></div>
+        <div id="pill-strip"></div>
+
+        <p id="phase"></p>
+        <h3 id="exercise-name"></h3>
+        <p id="set-info"></p>
+
+        <div class="ring">
+            <svg viewBox="0 0 120 120">
+                <circle class="ring-track" cx="60" cy="60" r="52"/>
+                <circle id="ring-fill" cx="60" cy="60" r="52" pathLength="100"/>
+            </svg>
+            <div class="ring-text">
+                <span id="timer"></span>
+                <span id="timer-label" class="small"></span>
             </div>
         </div>
 
-        <button id="done-set-button" class="main-button">Done Set</button>
-        <button id="quit-button" class="delete-button">Quit Workout</button>
+        <div id="set-log" class="two-columns">
+            <label>Reps done <input id="reps-input" type="number" min="0" max="10000" inputmode="numeric"></label>
+            <label>Weight (kg, optional) <input id="weight-input" type="number" min="0" max="10000" step="any" inputmode="decimal"></label>
+        </div>
+
+        <button id="done-set-button" class="big-button">Complete Set</button>
+
+        <div id="rest-controls" class="hidden">
+            <button id="pause-button" class="big-button">Pause</button>
+            <div class="two-columns">
+                <button id="subtract-time-button">-15s</button>
+                <button id="add-time-button">+15s</button>
+            </div>
+            <button id="skip-button">Skip Rest</button>
+        </div>
+
+        <div id="alarm-controls" class="hidden" role="alert">
+            <button id="stop-alarm-button" class="big-button">Stop Alarm</button>
+            <button id="alarm-add-button">Add rest &amp; stop</button>
+        </div>
+
+        <div class="quit-area">
+            <button id="quit-button" class="delete-button">Quit Workout</button>
+            <div id="quit-confirm" class="hidden">
+                <p>Quit now? This workout's progress will be lost.</p>
+                <button id="confirm-quit-button" class="delete-button">Yes, quit</button>
+                <button id="keep-button">Keep going</button>
+            </div>
+        </div>
     </section>
 
-    <script src="calendar.js"></script>
-    <script src="script.js"></script>
+    <!-- Pop-up window: create or edit a program -->
+    <dialog id="editor-dialog">
+        <div class="dialog-body">
+            <h2 id="editor-title">Edit Program</h2>
+            <div class="two-columns">
+                <label>Program name
+                    <input id="program-name" type="text" placeholder="Example: Push Day">
+                </label>
+                <label>Photo category
+                    <select id="program-category">
+                        <option value="auto">Auto (from the name)</option>
+                        <option value="push">Push</option>
+                        <option value="pull">Pull</option>
+                        <option value="legs">Legs</option>
+                        <option value="fullbody">Full Body</option>
+                        <option value="cardio">Cardio</option>
+                        <option value="recovery">Recovery</option>
+                    </select>
+                </label>
+            </div>
+            <p id="editor-estimate" class="estimate-pill" aria-live="polite"></p>
+            <div id="exercise-list"></div>
+            <button id="add-exercise-button">+ Add Exercise</button>
+        </div>
+        <div class="dialog-footer">
+            <button id="cancel-button" class="secondary-button">Cancel</button>
+            <button id="save-button" class="main-button">Save Program</button>
+        </div>
+    </dialog>
+
+    <!-- Pop-up window: settings -->
+    <dialog id="settings-dialog">
+        <div class="dialog-body">
+            <h2>Settings</h2>
+            <label class="setting">Theme
+                <select id="set-theme">
+                    <option value="system">System</option>
+                    <option value="dark">Dark</option>
+                    <option value="light">Light</option>
+                </select>
+            </label>
+
+            <h3>Timer</h3>
+            <div class="setting">
+                <span>Default rest for new exercises</span>
+                <span class="rest-row">
+                    <input id="set-rest-min" type="number" min="0" aria-label="Default rest minutes"> min
+                    <input id="set-rest-sec" type="number" min="0" aria-label="Default rest seconds"> sec
+                </span>
+            </div>
+            <div class="two-columns fields">
+                <div class="field">
+                    <label for="set-subtract">Subtract time (- sec)</label>
+                    <input id="set-subtract" type="number" min="1" max="600" inputmode="numeric">
+                    <div id="set-subtract-chips" class="chips"></div>
+                </div>
+                <div class="field">
+                    <label for="set-add">Add time (+ sec)</label>
+                    <input id="set-add" type="number" min="1" max="600" inputmode="numeric">
+                    <div id="set-add-chips" class="chips"></div>
+                </div>
+            </div>
+            <label class="setting">Auto-start rest after a set <input id="set-auto" type="checkbox"></label>
+
+            <h3>Alarm</h3>
+            <label class="setting">Continuous alarm until stopped <input id="set-continuous" type="checkbox"></label>
+            <label class="setting">Sound <input id="set-sound" type="checkbox"></label>
+            <label class="setting">Vibration <input id="set-vibrate" type="checkbox"></label>
+            <div class="setting">
+                <label for="set-tone">Alarm tone</label>
+                <span class="rest-row">
+                    <select id="set-tone">
+                        <option value="pulse">Classic Pulse</option>
+                        <option value="double">Double Beep</option>
+                        <option value="chirp">Triple Chirp</option>
+                        <option value="bell">Boxing / Gym Bell</option>
+                        <option value="digital">Digital Alarm Clock</option>
+                        <option value="radar">Radar Ping</option>
+                        <option value="siren">Urgent Siren</option>
+                        <option value="chime">Warm Chime</option>
+                        <option value="marimba">Soft Marimba</option>
+                        <option value="custom">Custom Uploaded Sound</option>
+                    </select>
+                    <button id="test-tone">Test</button>
+                </span>
+            </div>
+
+            <div class="setting">
+                <label for="set-volume">Volume</label>
+                <span class="rest-row">
+                    <input id="set-volume" type="range" min="0" max="100" step="5">
+                    <span id="volume-text"></span>
+                </span>
+            </div>
+            <div id="custom-area" class="setting hidden">
+                <input id="set-file" type="file" accept=".mp3,.wav,.ogg" aria-label="Choose a sound file">
+                <button id="clear-custom">Clear custom sound</button>
+                <p id="custom-status" class="small" aria-live="polite"></p>
+            </div>
+
+            <h3>Programs</h3>
+            <label class="setting">Show time range on program cards <input id="set-estimate" type="checkbox"></label>
+
+            <h3>Backup</h3>
+            <p class="small">Your data is saved only in this browser on this device. It is not synced to a cloud,
+                and clearing site data deletes it. Export a backup to keep a copy or to move to another device.</p>
+            <button id="export-button">Export Backup</button>
+            <button id="import-button">Import Backup</button>
+            <input id="import-file" type="file" accept=".json,application/json" class="hidden">
+            <div id="import-confirm" class="hidden">
+                <p id="import-summary"></p>
+                <button id="import-yes" class="delete-button">Yes, replace</button>
+                <button id="import-no">Cancel</button>
+            </div>
+            <p id="backup-status" class="small" role="status"></p>
+        </div>
+        <div class="dialog-footer">
+            <button id="close-settings" class="main-button">Done</button>
+        </div>
+    </dialog>
+
+    <script src="js/photos.js"></script>
+    <script src="js/calendar.js"></script>
+    <script src="js/alarm.js"></script>
+    <script src="js/editor.js"></script>
+    <script src="js/workout.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/backup.js"></script>
+    <script src="js/script.js"></script>
 </body>
 </html>
